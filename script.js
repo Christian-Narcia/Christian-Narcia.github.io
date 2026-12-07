@@ -203,7 +203,9 @@ function revealEmail(event, location) {
     const pointer = { x: -9999, y: -9999, active: false };
 
     function makeNodes() {
-        const count = Math.min(150, Math.round((width * height) / 14000));
+        // Only the side margins are visible (the content column is masked out in CSS),
+        // so use a denser field to keep those margins populated.
+        const count = Math.min(220, Math.round((width * height) / 9000));
         nodes = Array.from({ length: count }, () => {
             const angle = Math.random() * Math.PI * 2;
             const speed = SPEED * (0.4 + Math.random() * 0.8);
@@ -212,7 +214,7 @@ function revealEmail(event, location) {
                 y: Math.random() * height,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
-                r: 0.8 + Math.random() * 1.1,
+                r: 1.4 + Math.random() * 1.3,
                 red: Math.random() < 0.22
             };
         });
@@ -244,7 +246,7 @@ function revealEmail(event, location) {
         ctx.clearRect(0, 0, width, height);
 
         // links between nearby nodes
-        ctx.lineWidth = 0.6;
+        ctx.lineWidth = 0.8;
         for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
             for (let j = i + 1; j < nodes.length; j++) {
@@ -252,8 +254,8 @@ function revealEmail(event, location) {
                 const dx = a.x - b.x, dy = a.y - b.y;
                 const d2 = dx * dx + dy * dy;
                 if (d2 < LINK_DIST * LINK_DIST) {
-                    const alpha = 0.12 * (1 - Math.sqrt(d2) / LINK_DIST);
-                    ctx.strokeStyle = `rgba(235, 200, 200, ${alpha})`;
+                    const alpha = 0.22 * (1 - Math.sqrt(d2) / LINK_DIST);
+                    ctx.strokeStyle = `rgba(40, 40, 50, ${alpha})`;
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(b.x, b.y);
@@ -266,8 +268,8 @@ function revealEmail(event, location) {
                 const dx = a.x - pointer.x, dy = a.y - pointer.y;
                 const d2 = dx * dx + dy * dy;
                 if (d2 < POINTER_DIST * POINTER_DIST) {
-                    const alpha = 0.16 * (1 - Math.sqrt(d2) / POINTER_DIST);
-                    ctx.strokeStyle = `rgba(217, 71, 75, ${alpha})`;
+                    const alpha = 0.28 * (1 - Math.sqrt(d2) / POINTER_DIST);
+                    ctx.strokeStyle = `rgba(168, 25, 30, ${alpha})`;
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(pointer.x, pointer.y);
@@ -278,7 +280,7 @@ function revealEmail(event, location) {
 
         // nodes
         for (const n of nodes) {
-            ctx.fillStyle = n.red ? 'rgba(217, 71, 75, 0.55)' : 'rgba(255, 255, 255, 0.22)';
+            ctx.fillStyle = n.red ? 'rgba(168, 25, 30, 0.75)' : 'rgba(40, 40, 50, 0.45)';
             ctx.beginPath();
             ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
             ctx.fill();
