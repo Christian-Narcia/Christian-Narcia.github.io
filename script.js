@@ -90,6 +90,32 @@ document.addEventListener('click', e => {
 });
 
 /* ==========================================================================
+   Theme toggle (light by default; choice saved in localStorage)
+   ========================================================================== */
+const themeToggle = document.querySelector('.theme-toggle');
+
+function currentTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function syncThemeToggle() {
+    const label = currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+}
+
+themeToggle.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    if (next === 'dark') document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
+    syncThemeToggle();
+    window.dispatchEvent(new Event('themechange'));
+});
+
+syncThemeToggle();
+
+/* ==========================================================================
    Research projects (loaded once from projects.json)
    ========================================================================== */
 let projectsLoaded = false;
@@ -202,6 +228,18 @@ function revealEmail(event, location) {
     let lastTime = 0;
     const pointer = { x: -9999, y: -9999, active: false };
 
+    // Colors per theme: grey links/nodes plus crimson accent nodes
+    const PALETTES = {
+        light: { line: '40, 40, 50', lineAlpha: 0.22, node: 'rgba(40, 40, 50, 0.45)', red: '168, 25, 30', redAlpha: 0.75 },
+        dark:  { line: '220, 220, 230', lineAlpha: 0.14, node: 'rgba(220, 220, 230, 0.32)', red: '229, 72, 77', redAlpha: 0.7 }
+    };
+    let palette = PALETTES[currentTheme()];
+
+    window.addEventListener('themechange', () => {
+        palette = PALETTES[currentTheme()];
+        if (rafId === null) draw(); // redraw a static (reduced-motion) frame
+    });
+
     function makeNodes() {
         // Only the side margins are visible (the content column is masked out in CSS),
         // so use a denser field to keep those margins populated.
@@ -254,8 +292,8 @@ function revealEmail(event, location) {
                 const dx = a.x - b.x, dy = a.y - b.y;
                 const d2 = dx * dx + dy * dy;
                 if (d2 < LINK_DIST * LINK_DIST) {
-                    const alpha = 0.22 * (1 - Math.sqrt(d2) / LINK_DIST);
-                    ctx.strokeStyle = `rgba(40, 40, 50, ${alpha})`;
+                    const alpha = palette.lineAlpha * (1 - Math.sqrt(d2) / LINK_DIST);
+                    ctx.strokeStyle = `rgba(${palette.line}, ${alpha})`;
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(b.x, b.y);
@@ -269,7 +307,7 @@ function revealEmail(event, location) {
                 const d2 = dx * dx + dy * dy;
                 if (d2 < POINTER_DIST * POINTER_DIST) {
                     const alpha = 0.28 * (1 - Math.sqrt(d2) / POINTER_DIST);
-                    ctx.strokeStyle = `rgba(168, 25, 30, ${alpha})`;
+                    ctx.strokeStyle = `rgba(${palette.red}, ${alpha})`;
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(pointer.x, pointer.y);
@@ -280,7 +318,7 @@ function revealEmail(event, location) {
 
         // nodes
         for (const n of nodes) {
-            ctx.fillStyle = n.red ? 'rgba(168, 25, 30, 0.75)' : 'rgba(40, 40, 50, 0.45)';
+            ctx.fillStyle = n.red ? `rgba(${palette.red}, ${palette.redAlpha})` : palette.node;
             ctx.beginPath();
             ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
             ctx.fill();
