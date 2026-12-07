@@ -5,287 +5,427 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Christian Narcia - PhD Computer Science Student specializing in Machine Learning, Computer Vision, and Embedded Systems at University of Texas Rio Grande Valley">
     <meta name="keywords" content="PhD, Computer Science, Machine Learning, Computer Vision, Embedded Systems, Research">
+    <meta name="theme-color" content="#08090a">
     <title>Christian Narcia - PhD Computer Science Researcher</title>
+    <link rel="icon" href="prof_img.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body onload="showSection('about')">
-    <div class="overlay" onclick="toggleSidebar()"></div>
-    <div class="container">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <h2 class="name"><u>Christian Narcia</u></h2>
-            <ul class="nav">
-                <li><a href="#" onclick="showSection('about')">About</a></li>
-                <li><a href="#" onclick="showSection('research'); loadProjects();">Research Webpages</a></li>
-                <li><a href="#" onclick="showSection('publications')">Publications</a></li>
-                <li><a href="#" onclick="showSection('cv')">CV</a></li>
-                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
-            </ul>
+<body>
+    <!-- Animated background -->
+    <div class="bg" aria-hidden="true">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+        <canvas id="bg-network"></canvas>
+        <div class="vignette"></div>
+    </div>
+
+    <!-- Top navigation -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#about" class="brand" data-tab="about" aria-label="Christian Narcia - home">
+                <img src="prof_img.jpeg" alt="" class="brand-img">
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Primary">
+                <a href="#about" data-tab="about">About</a>
+                <a href="#research" data-tab="research">Research</a>
+                <a href="#publications" data-tab="publications">Publications</a>
+                <a href="#cv" data-tab="cv">CV</a>
+                <a href="#contact" data-tab="contact">Contact</a>
+            </nav>
         </div>
+    </header>
 
-        <!-- Main Content -->
-        <div class="content">
-            <div id="about" class="content-section">
-                <!-- <h2>About Me</h2> -->
-                <!-- <p>Welcome to my portfolio. My name is Christian Narcia. I am Phd student at The University of Texas Rio Grande Valley</p>
-                <div class="links">
-                    <a href="https://www.linkedin.com/in/christian-narcia/" target="_blank">LinkedIn</a>
-                    <a href="https://github.com/Christian-Narcia" target="_blank">Github</a>
-                </div> -->
-                <div class="academic-header">
-                    <h1>Christian Narcia</h1>
-                    <h2 class="title">PhD Computer Science Student</h2>
-                    <p class="affiliation">University of Texas Rio Grande Valley</p>
-                    <div class="contact-links">
-                        <a href="#" id="email-link-header" onclick="revealEmail(event, 'header')">📧 Email</a>
-                        <a href="https://github.com/Christian-Narcia" target="_blank"><img src="icons/github-mark.png" alt="GitHub" class="icon"> GitHub</a>
-                        <a href="https://www.linkedin.com/in/christian-narcia" target="_blank"><img src="icons/LI-In-Bug.png" alt="LinkedIn" class="icon"> LinkedIn</a>
-                        <a href="https://miutrgv.github.io/" target="_blank"><img src="icons/miutrgv_logo.png" alt="MI Lab" class="icon"> MI Lab</a>
-                    </div>
-                </div>
-                
-                <section class="research-interests">
-                    <h2>Research Interests</h2>
-                    <div class="interests-grid">
-                        <div class="contact-item">
-                            <h3>Computer Vision</h3>
-                            <p>Vision Language Models, Vision Language Models, Vision-based robotic control, behavioral analysis</p>
-                        </div>
-                        <div class="contact-item">
-                            <h3>Machine Learning</h3>
-                            <p>Reinforcement learning, Large Language Models, and adaptive systems</p>
-                        </div>
-                        <div class="contact-item">
-                            <h3>Embedded Systems</h3>
-                            <p>IoT applications, edge computing, and hardware-software integration</p>
-                        </div>
-                    </div>
-                </section>
-                
-                <section>
-                    <h2>About Me</h2>
-                    <p>
-                        I am a PhD student in Computer Science at the University of Texas Rio Grande Valley, specializing in the intersection of 
-                        <strong>machine learning</strong>, <strong>computer vision</strong>, and <strong>embedded systems</strong>. My research focuses on 
-                        developing intelligent systems that can adapt and learn in dynamic environments, with applications in robotics, agriculture, 
-                        and environmental monitoring. My current work explores Vision-Language-Action models for robotic manipulation, developing hierarchical frameworks that enable robots to plan and execute complex tasks.
-                    </p>
-                </section>
-                <section>
-                    <h2>Education</h2>
-                    <ul>
-                        <li><strong>PhD in Science Computer Science with Interdisplinary Applications</strong> - University of Texas Rio Grande Valley (Aug 2024 - Present)</li>
-                        <li><strong>Master of Science in Computer Science</strong> - University of Texas Rio Grande Valley (Aug 2021 - Dec 2023)</li>
-                        <li><strong>Bachelor of Science in Computer Science</strong> - University of Texas Rio Grande Valley (Aug 2014 - May 2021)</li>
-                    </ul>
-                </section>
+    <main class="main">
 
-                
-            </div>
-            
-            <div id="cv" class="content-section cv">
-                <h1>Christian Narcia CV</h1>
-                <section>
-                    <h2>Education</h2>
-                        <h3>PhD in Science Computer Science with Interdisplinary Applications (Aug 2024 - Present)</h3>
-                        <h5>University of Texas Rio Grande Valley</h5>
-                        <h3>Master of Science Computer Science (Aug 2021 - Dec 2023)</h3>
-                        <h5>University of Texas Rio Grande Valley</h5>
-                        <h3>Bachelor of Science Computer Science (Aug 2014 - May 2021)</h3>
-                        <h5>University of Texas Rio Grande Valley</h5>
-                </section>
-                <section>
-                    <h2>Work Experience</h2>
-                        <h3>Graduate Research Assistant</h3>
-                            <h4>Causality Reinforcement Learning (Jan 2024 - Aug 2024)</h4>
-                            <h5>University of Texas Rio Grande Valley</h5>
-                            Explored the integration of reinforcement learning with causal learning to enable robot adaptability in dynamic environments.
-                            <h4>Lower Rio Grande Salinity Forecasting (Aug 2023 - Dec 2023)</h4>
-                            <h5>University of Texas Rio Grande Valley</h5>
-                            Developed and implemented machine learning models. Pre-processed and visualized data for training
-
-                </section>
-                <section>
-                    <h2>Experience/Projects</h2>
-                        <h3>Master’s Thesis</h3>                            
-                            <h4>IntelliBeeHive (Aug 2022 - Aug 2023)</h4>
-                            <h5>The University of Texas Rio Grande Valley</h5>
-                            Developed a honeybee monitoring system to monitor the hive’s health and behavior using computer vision with an
-                            NVIDIA Jetson Nano.
-                        <h3>Bachleor’s Senior Project</h3>
-                            <h4>An ML-based Embedded System for Inventory Control (Aug 2021 - Dec 2021)</h4>
-                            <h5>The University of Texas Rio Grande Valley</h5>
-                            This project uses a Raspberry Pi 4-based ML system for image-based inventory tracking, with AWS-hosted data and
-                            secure web access for management and alerts.
-                </section>
-                <section>
-                    <h2>Skills</h2>
-              
-                    <div class="skills-grid">
-                        <!-- Programming Languages -->
-                        <div class="skills-category">
-                          <h4>Programming Languages</h4>
-                          <ul class="skills-list">
-                            <li>Python</li>
-                            <li>C++</li>
-                          </ul>
-                        </div>
-                  
-                        <!-- Tools -->
-                        <div class="skills-category">
-                          <h4>Tools & Frameworks</h4>
-                          <ul class="skills-list">
-                            <li>Linux</li>
-                            <li>Colab</li>
-                            <li>VS Code</li>
-                            <li>Blender</li>
-                          </ul>
-                        </div>
-                  
-                        <!-- Hardware -->
-                        <div class="skills-category">
-                          <h4>Hardware Platforms</h4>
-                          <ul class="skills-list">
-                            <li>NVIDIA Jetson Nano</li>
-                            <li>Raspberry Pi</li>
-                          </ul>
-                        </div>
-                    </div>
-                  </section>
-
-            </div>
-
-            <div id="publications" class="content-section">
-                <h2>Publications</h2>
-                <div class="publications-container">
-                    
-                    
-                    
-                    
-                    <h3 style="margin-top: 2rem;">Works in Progress</h3>
-                    <div class="publication-block under-review">
-                        <h3>Specialist VLA: Planner-Routed LoRA Specialization for Long-Horizon Robotic Manipulation</h3>
-                        <p><strong>C. Narcia-Macias</strong>, D. Masamba, C. Torres Espinoza, L. Avila, V. Munoz, P. Gu, E. Enriquez, D. Kim</p>
-                        <p><em>Submitted to the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2027</em></p>
-                    </div>
-
-                    <div class="publication-block under-review">
-                        <h3>Collision Avoidance and Shape Fidelity in Flow-Based Swarm Formation</h3>
-                        <p>D. Masamba, <strong>C. Narcia-Macias</strong>, P. Gu, H. Tang, E. Enriquez, D. Kim</p>
-                        <p><em>Submitted to the International Conference on Learning Representations (ICLR), 2027</em></p>
-                    </div>
-
-                    <!-- <div class="publication-block under-review">
-                        <h3>Lower Rio Grande/Rio Bravo Two-Day Salinity Level Forecasting Using Artificial Intelligence</h3>
-                        <p><strong>C. Narcia-Macias</strong>, J. Velazquez, J. Guardado, E. Enriquez, J. Ho, D. Kim</p>
-                        
-                    </div> -->
-                    <!-- <div class="publication-block under-review">
-                        <h3>temp-title</h3>
-                        <p>authors</p>
-                        <p><strong>DOI:</strong> doinumber</p>
-                    </div> -->
-
-                    <!-- <h3 style="margin-top: 2rem;">Accepted Papers</h3>    -->
-                    
-                    
-
-                    <h3>Publications & Workshop Papers</h3>
-
-                    <div class="publication-block published" onclick="window.open('TBD', '_blank');" style="cursor: pointer;">
-                        <h3>Vision–Language Guided Quadruped Navigation with Reinforcement Learning Control</h3>
-                        <p>C Wang, H. Lugo, <strong>C. Narcia-Macias</strong>, D. Masamba, E. Enriquez, D. Kim</p>
-                        <p><em>Proceedings of the 25th International Conference on Machine Learning and Applications (ICMLA), 2026</em></p>
-                    </div>
-
-                    <div class="publication-block workshop" onclick="window.open('https://openreview.net/forum?id=9Cw18Y0qF5', '_blank');" style="cursor: pointer;">
-                        <h3>Specialist VLA: Primitive-Specific Adaptation for Data-Efficient Robot Manipulation</h3>
-                        <p><strong>C. Narcia-Macias</strong>, D. Masamba, E. Enriquez, D. Kim</p>
-                        <p><em>ICML Workshop on Scalable Learning and Optimization for Efficient Multimodal AI Agents (SCALE), 2026</em></p>
-                    </div>
-
-                    <div class="publication-block workshop" onclick="window.open('https://openreview.net/forum?id=VjEPtCPaeo', '_blank');" style="cursor: pointer;">
-                        <h3>Zero-Shot Utility and Efficient Adaptation in Vision-Language Multi-Agent Control</h3>
-                        <p>D. Masamba, <strong>C. Narcia-Macias</strong>, E. Enriquez, D. Kim</p>
-                        <p><em>ICML Workshop on Scalable Learning and Optimization for Efficient Multimodal AI Agents (SCALE), 2026</em></p>
-                    </div>
-
-                    <div class="publication-block published" onclick="window.open('https://ieeexplore.ieee.org/abstract/document/11166076', '_blank');" style="cursor: pointer;">
-                        <h3>Guided Exploration in Sparse Reward Environments using Causal Prior Knowledge</h3>
-                        <p>E. Enriquez, <strong>C. Narcia-Macias</strong>, D. Masamba, D. Kim</p>
-                        <p><em>International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA), 2025</em></p>
-                        <p class="doi"><strong>DOI:</strong> 10.1109/ACDSA65407.2025.11166076</p>
-                    </div>
-
-                    <div class="publication-block published" onclick="window.open('https://link.springer.com/book/9789819664405', '_blank');" style="cursor: pointer;">
-                        <h3>Offline Reinforcement Learning Approaches for Safe and Effective Smart Grid Control</h3>
-                        <p>A. Peredo, H. Lugo, <strong>C. Narcia-Macias</strong>, J. Espinoza, D. Masamba, A. Gandarilla, E. Enriquez, D. Kim</p>
-                        <p><em>10th International Congress on Information and Communication Technology (ICT), 2025</em></p>
-                    </div>
-
-                    <div class="publication-block published" onclick="window.open('https://link.springer.com/book/9789819664405', '_blank');" style="cursor: pointer;">
-                        <h3>Personalized Chemotherapy Dosing through Offline Reinforcement Learning</h3>
-                        <p>H. Lugo, A. Peredo, <strong>C. Narcia-Macias</strong>, J. Espinoza, D. Masamba, A. Gandarilla, E. Enriquez, D. Kim</p>
-                        <p><em>10th International Congress on Information and Communication Technology (ICT), 2025</em></p>
-                    </div>
-                    <div class="publication-block published" onclick="window.open('https://doi.org/10.1109/ICMLA61862.2024.00122', '_blank');" style="cursor: pointer;">
-                        <h3>IntelliBeeHive: An Automated Honey Bee, Pollen, and Varroa Destructor Monitoring System</h3>
-                        <p><strong>C. Narcia-Macias</strong>, J. Guardado, J. Rodriguez, J. Park, J. Rampersad-Ammons, E. Enriquez, and D. Kim</p>
-                        <p><em>Proceedings of the 23rd International Conference on Machine Learning and Applications (ICMLA), 2024</em></p>
-                        <p class="doi"><strong>DOI:</strong> 10.1109/ICMLA61862.2024.00122</p>
-                    </div>
-                </div>
-            </div>
-            <div id="research" class="content-section" onclick="loadProjects()">
-                <h2>Research Webpages</h2>
-                <p class="contact-item">
-                    My research focuses on machine learning, computer vision, and embedded systems, with applications in robotics, agriculture, and environmental monitoring including Vision-Language-Action models for robotic manipulation.
+        <!-- ============ ABOUT ============ -->
+        <section class="panel" data-panel="about" aria-label="About">
+            <div class="hero">
+                <h1 class="hero-name">Christian Narcia</h1>
+                <p class="hero-role">PhD Computer Science Student <span class="sep">·</span> University of Texas Rio Grande Valley</p>
+                <p class="hero-summary">
+                    I am a PhD student in Computer Science specializing in the intersection of machine learning,
+                    computer vision, and embedded systems, developing intelligent, adaptive systems.
                 </p>
-                
-                <div class="research-categories">
-                    <h3>🔬 Research Project Webpages</h3>
-                    <div class="grid-container" id="grid-container">
-                        <!-- Project divs will be dynamically inserted here -->
-                    </div>
-                </div>
-                
-            </div>
-            
-            <div id="contact" class="content-section">
-                <h2>Contact</h2>
-                <div class="contact-grid">
-
-                    <div class="contact-item" onclick="window.open('https://miutrgv.github.io', '_blank');" style="cursor: pointer;">
-                        <h3><img src="icons/miutrgv_logo.png" alt="MI Lab" class="icon"> Machine Intelligence Lab</h3>
-                        <p>Computer Science Department<br>University of Texas Rio Grande Valley</p>
-                    </div>
-                    <div class="contact-item">
-                        <h3>📧 Email</h3>
-                        <p id="email-display" class="email-protected" onclick="revealEmail(event, 'contact')">Click to reveal email</p>
-                    </div>
-                </div>
-                <div class="current-research">
-                    <h3>Current Research Activities</h3>
-                    <p>For detailed information about my ongoing research projects and progress: 
-                    <a href="https://christian-narcia.notion.site/Summer-Research-2025-206e533e4d0280fc9698ed441266314f" target="_blank">
-                        View Research Notebook 📋
-                    </a></p>
+                <div class="pill-row">
+                    <a href="#" class="pill" id="email-link-header" onclick="revealEmail(event, 'header')">
+                        <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                        <span>Email</span>
+                    </a>
+                    <a href="https://github.com/Christian-Narcia" class="pill" target="_blank" rel="noopener">
+                        <img src="icons/github-mark.png" alt="" class="pill-icon mono">
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/christian-narcia" class="pill" target="_blank" rel="noopener">
+                        <img src="icons/LI-In-Bug.png" alt="" class="pill-icon mono">
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://miutrgv.github.io/" class="pill" target="_blank" rel="noopener">
+                        <img src="icons/miutrgv_logo.png" alt="" class="pill-icon">
+                        <span>MI Lab</span>
+                    </a>
                 </div>
             </div>
-        </div>
-        </div>
-    </div>
 
-    <!-- Profile Button to toggle the sidebar -->
-    <div class="profile-btn" onclick="toggleSidebar()">
-        <img src="prof_img.jpeg" alt="Profile Picture" class="profile-img">
-    </div>
+            <div class="block">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Research Interests</p>
+                        <h2>Research Interests</h2>
+                    </div>
+                    <span class="section-index"><b>01</b> / Research</span>
+                </div>
+                <div class="card-grid">
+                    <article class="card interest">
+                        <h3>Computer Vision</h3>
+                        <p>Vision-Language Models, Vision-Language-Action models, vision-based robotic control, behavioral analysis</p>
+                    </article>
+                    <article class="card interest">
+                        <h3>Machine Learning</h3>
+                        <p>Reinforcement learning, Large Language Models, and adaptive systems</p>
+                    </article>
+                    <article class="card interest">
+                        <h3>Embedded Systems</h3>
+                        <p>IoT applications, edge computing, and hardware-software integration</p>
+                    </article>
+                </div>
+            </div>
 
-    <!-- Night/Day Mode Toggle Button -->
-<!-- <button id="mode-toggle" type="button"></button> -->
+            <div class="block">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Background</p>
+                        <h2>About Me</h2>
+                    </div>
+                    <span class="section-index"><b>02</b> / About</span>
+                </div>
+                <p class="prose">
+                    I am a PhD student in Computer Science at the University of Texas Rio Grande Valley, specializing in the intersection of
+                    <strong>machine learning</strong>, <strong>computer vision</strong>, and <strong>embedded systems</strong>. My research focuses on
+                    developing intelligent systems that can adapt and learn in dynamic environments, with applications in robotics, agriculture,
+                    and environmental monitoring. My current work explores Vision-Language-Action models for robotic manipulation, developing
+                    hierarchical frameworks that enable robots to plan and execute complex tasks.
+                </p>
+            </div>
+
+            <div class="block">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Academic Path</p>
+                        <h2>Education</h2>
+                    </div>
+                    <span class="section-index"><b>03</b> / Education</span>
+                </div>
+                <ol class="timeline">
+                    <li>
+                        <div class="tl-head">
+                            <h3>PhD in Computer Science with Interdisciplinary Applications</h3>
+                            <span class="tl-date">Aug 2024 – Present</span>
+                        </div>
+                        <p class="tl-org">University of Texas Rio Grande Valley</p>
+                    </li>
+                    <li>
+                        <div class="tl-head">
+                            <h3>Master of Science in Computer Science</h3>
+                            <span class="tl-date">Aug 2021 – Dec 2023</span>
+                        </div>
+                        <p class="tl-org">University of Texas Rio Grande Valley</p>
+                    </li>
+                    <li>
+                        <div class="tl-head">
+                            <h3>Bachelor of Science in Computer Science</h3>
+                            <span class="tl-date">Aug 2014 – May 2021</span>
+                        </div>
+                        <p class="tl-org">University of Texas Rio Grande Valley</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ RESEARCH ============ -->
+        <section class="panel" data-panel="research" aria-label="Research">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Projects</p>
+                    <h2>Research Webpages</h2>
+                </div>
+                <span class="section-index"><b>01</b> / Projects</span>
+            </div>
+            <p class="prose lead">
+                My research focuses on machine learning, computer vision, and embedded systems, with applications in robotics,
+                agriculture, and environmental monitoring, including Vision-Language-Action models for robotic manipulation.
+            </p>
+            <div class="project-grid" id="grid-container">
+                <!-- Project cards are inserted by script.js from projects.json -->
+            </div>
+        </section>
+
+        <!-- ============ PUBLICATIONS ============ -->
+        <section class="panel" data-panel="publications" aria-label="Publications">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Works in Progress</p>
+                    <h2>Under Review</h2>
+                </div>
+                <span class="section-index"><b>01</b> / Submitted</span>
+            </div>
+
+            <div class="pub-list">
+                <div class="pub">
+                    <span class="pub-year">2027</span>
+                    <div class="pub-body">
+                        <h3>Specialist VLA: Planner-Routed LoRA Specialization for Long-Horizon Robotic Manipulation</h3>
+                        <p class="pub-authors"><span class="me">C. Narcia-Macias</span>, D. Masamba, C. Torres Espinoza, L. Avila, V. Munoz, P. Gu, E. Enriquez, D. Kim</p>
+                        <p class="pub-venue">Submitted to the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2027</p>
+                    </div>
+                </div>
+                <div class="pub">
+                    <span class="pub-year">2027</span>
+                    <div class="pub-body">
+                        <h3>Collision Avoidance and Shape Fidelity in Flow-Based Swarm Formation</h3>
+                        <p class="pub-authors">D. Masamba, <span class="me">C. Narcia-Macias</span>, P. Gu, H. Tang, E. Enriquez, D. Kim</p>
+                        <p class="pub-venue">Submitted to the International Conference on Learning Representations (ICLR), 2027</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-head spaced">
+                <div>
+                    <p class="eyebrow">Peer Reviewed</p>
+                    <h2>Publications &amp; Workshop Papers</h2>
+                </div>
+                <span class="section-index"><b>02</b> / Published</span>
+            </div>
+
+            <div class="pub-list">
+                <!-- Add the link (and change div → a) once the paper is online -->
+                <div class="pub">
+                    <span class="pub-year">2026</span>
+                    <div class="pub-body">
+                        <h3>Vision–Language Guided Quadruped Navigation with Reinforcement Learning Control</h3>
+                        <p class="pub-authors">C. Wang, H. Lugo, <span class="me">C. Narcia-Macias</span>, D. Masamba, E. Enriquez, D. Kim</p>
+                        <p class="pub-venue">Proceedings of the 25th International Conference on Machine Learning and Applications (ICMLA), 2026</p>
+                    </div>
+                </div>
+
+                <a class="pub" href="https://openreview.net/forum?id=9Cw18Y0qF5" target="_blank" rel="noopener">
+                    <span class="pub-year">2026</span>
+                    <div class="pub-body">
+                        <h3>Specialist VLA: Primitive-Specific Adaptation for Data-Efficient Robot Manipulation</h3>
+                        <p class="pub-authors"><span class="me">C. Narcia-Macias</span>, D. Masamba, E. Enriquez, D. Kim</p>
+                        <p class="pub-venue">ICML Workshop on Scalable Learning and Optimization for Efficient Multimodal AI Agents (SCALE), 2026</p>
+                    </div>
+                </a>
+
+                <a class="pub" href="https://openreview.net/forum?id=VjEPtCPaeo" target="_blank" rel="noopener">
+                    <span class="pub-year">2026</span>
+                    <div class="pub-body">
+                        <h3>Zero-Shot Utility and Efficient Adaptation in Vision-Language Multi-Agent Control</h3>
+                        <p class="pub-authors">D. Masamba, <span class="me">C. Narcia-Macias</span>, E. Enriquez, D. Kim</p>
+                        <p class="pub-venue">ICML Workshop on Scalable Learning and Optimization for Efficient Multimodal AI Agents (SCALE), 2026</p>
+                    </div>
+                </a>
+
+                <a class="pub" href="https://ieeexplore.ieee.org/abstract/document/11166076" target="_blank" rel="noopener">
+                    <span class="pub-year">2025</span>
+                    <div class="pub-body">
+                        <h3>Guided Exploration in Sparse Reward Environments using Causal Prior Knowledge</h3>
+                        <p class="pub-authors">E. Enriquez, <span class="me">C. Narcia-Macias</span>, D. Masamba, D. Kim</p>
+                        <p class="pub-venue">International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA), 2025</p>
+                        <p class="pub-doi">DOI: 10.1109/ACDSA65407.2025.11166076</p>
+                    </div>
+                </a>
+
+                <a class="pub" href="https://link.springer.com/book/9789819664405" target="_blank" rel="noopener">
+                    <span class="pub-year">2025</span>
+                    <div class="pub-body">
+                        <h3>Offline Reinforcement Learning Approaches for Safe and Effective Smart Grid Control</h3>
+                        <p class="pub-authors">A. Peredo, H. Lugo, <span class="me">C. Narcia-Macias</span>, J. Espinoza, D. Masamba, A. Gandarilla, E. Enriquez, D. Kim</p>
+                        <p class="pub-venue">10th International Congress on Information and Communication Technology (ICT), 2025</p>
+                    </div>
+                </a>
+
+                <a class="pub" href="https://link.springer.com/book/9789819664405" target="_blank" rel="noopener">
+                    <span class="pub-year">2025</span>
+                    <div class="pub-body">
+                        <h3>Personalized Chemotherapy Dosing through Offline Reinforcement Learning</h3>
+                        <p class="pub-authors">H. Lugo, A. Peredo, <span class="me">C. Narcia-Macias</span>, J. Espinoza, D. Masamba, A. Gandarilla, E. Enriquez, D. Kim</p>
+                        <p class="pub-venue">10th International Congress on Information and Communication Technology (ICT), 2025</p>
+                    </div>
+                </a>
+
+                <a class="pub" href="https://doi.org/10.1109/ICMLA61862.2024.00122" target="_blank" rel="noopener">
+                    <span class="pub-year">2024</span>
+                    <div class="pub-body">
+                        <h3>IntelliBeeHive: An Automated Honey Bee, Pollen, and Varroa Destructor Monitoring System</h3>
+                        <p class="pub-authors"><span class="me">C. Narcia-Macias</span>, J. Guardado, J. Rodriguez, J. Park, J. Rampersad-Ammons, E. Enriquez, and D. Kim</p>
+                        <p class="pub-venue">Proceedings of the 23rd International Conference on Machine Learning and Applications (ICMLA), 2024</p>
+                        <p class="pub-doi">DOI: 10.1109/ICMLA61862.2024.00122</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ============ CV ============ -->
+        <section class="panel" data-panel="cv" aria-label="Curriculum Vitae">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Curriculum Vitae</p>
+                    <h2>Education</h2>
+                </div>
+                <span class="section-index"><b>01</b> / Education</span>
+            </div>
+            <ol class="timeline">
+                <li>
+                    <div class="tl-head">
+                        <h3>PhD in Computer Science with Interdisciplinary Applications</h3>
+                        <span class="tl-date">Aug 2024 – Present</span>
+                    </div>
+                    <p class="tl-org">University of Texas Rio Grande Valley</p>
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3>Master of Science in Computer Science</h3>
+                        <span class="tl-date">Aug 2021 – Dec 2023</span>
+                    </div>
+                    <p class="tl-org">University of Texas Rio Grande Valley</p>
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3>Bachelor of Science in Computer Science</h3>
+                        <span class="tl-date">Aug 2014 – May 2021</span>
+                    </div>
+                    <p class="tl-org">University of Texas Rio Grande Valley</p>
+                </li>
+            </ol>
+
+            <div class="section-head spaced">
+                <div>
+                    <p class="eyebrow">Graduate Research Assistant</p>
+                    <h2>Work Experience</h2>
+                </div>
+                <span class="section-index"><b>02</b> / Experience</span>
+            </div>
+            <ol class="timeline">
+                <li>
+                    <div class="tl-head">
+                        <h3>Causality Reinforcement Learning</h3>
+                        <span class="tl-date">Jan 2024 – Aug 2024</span>
+                    </div>
+                    <p class="tl-org">Graduate Research Assistant · University of Texas Rio Grande Valley</p>
+                    <p class="tl-desc">Explored the integration of reinforcement learning with causal learning to enable robot adaptability in dynamic environments.</p>
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3>Lower Rio Grande Salinity Forecasting</h3>
+                        <span class="tl-date">Aug 2023 – Dec 2023</span>
+                    </div>
+                    <p class="tl-org">Graduate Research Assistant · University of Texas Rio Grande Valley</p>
+                    <p class="tl-desc">Developed and implemented machine learning models. Pre-processed and visualized data for training.</p>
+                </li>
+            </ol>
+
+            <div class="section-head spaced">
+                <div>
+                    <p class="eyebrow">Theses &amp; Capstones</p>
+                    <h2>Experience / Projects</h2>
+                </div>
+                <span class="section-index"><b>03</b> / Projects</span>
+            </div>
+            <ol class="timeline">
+                <li>
+                    <div class="tl-head">
+                        <h3>IntelliBeeHive</h3>
+                        <span class="tl-date">Aug 2022 – Aug 2023</span>
+                    </div>
+                    <p class="tl-org">Master’s Thesis · The University of Texas Rio Grande Valley</p>
+                    <p class="tl-desc">Developed a honeybee monitoring system to monitor the hive’s health and behavior using computer vision with an NVIDIA Jetson Nano.</p>
+                </li>
+                <li>
+                    <div class="tl-head">
+                        <h3>An ML-based Embedded System for Inventory Control</h3>
+                        <span class="tl-date">Aug 2021 – Dec 2021</span>
+                    </div>
+                    <p class="tl-org">Bachelor’s Senior Project · The University of Texas Rio Grande Valley</p>
+                    <p class="tl-desc">This project uses a Raspberry Pi 4-based ML system for image-based inventory tracking, with AWS-hosted data and secure web access for management and alerts.</p>
+                </li>
+            </ol>
+
+            <div class="section-head spaced">
+                <div>
+                    <p class="eyebrow">Toolkit</p>
+                    <h2>Skills</h2>
+                </div>
+                <span class="section-index"><b>04</b> / Skills</span>
+            </div>
+            <div class="skills-grid">
+                <div class="card skills">
+                    <h3>Programming Languages</h3>
+                    <ul class="chips">
+                        <li>Python</li>
+                        <li>C++</li>
+                    </ul>
+                </div>
+                <div class="card skills">
+                    <h3>Tools &amp; Frameworks</h3>
+                    <ul class="chips">
+                        <li>Linux</li>
+                        <li>Colab</li>
+                        <li>VS Code</li>
+                        <li>Blender</li>
+                    </ul>
+                </div>
+                <div class="card skills">
+                    <h3>Hardware Platforms</h3>
+                    <ul class="chips">
+                        <li>NVIDIA Jetson Nano</li>
+                        <li>Raspberry Pi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="panel" data-panel="contact" aria-label="Contact">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Get in Touch</p>
+                    <h2>Contact</h2>
+                </div>
+                <span class="section-index"><b>01</b> / Contact</span>
+            </div>
+            <div class="card-grid">
+                <a class="card contact" href="https://miutrgv.github.io" target="_blank" rel="noopener">
+                    <img src="icons/miutrgv_logo.png" alt="" class="contact-icon">
+                    <h3>Machine Intelligence Lab</h3>
+                    <p>Computer Science Department<br>University of Texas Rio Grande Valley</p>
+                </a>
+                <div class="card contact">
+                    <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                    <h3>Email</h3>
+                    <p><button type="button" id="email-display" class="email-protected" onclick="revealEmail(event, 'contact')">Click to reveal email</button></p>
+                </div>
+                <a class="card contact" href="https://christian-narcia.notion.site/Summer-Research-2025-206e533e4d0280fc9698ed441266314f" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 11h7M9 14.5h7M9 18h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    <h3>Research Notebook</h3>
+                    <p>Ongoing research projects and progress</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Christian Narcia</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
-
 </html>

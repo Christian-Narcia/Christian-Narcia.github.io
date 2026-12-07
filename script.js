@@ -1,142 +1,342 @@
-function showSection(sectionId) {
-    // Hide all sections
-    const sections = document.querySelectorAll('.content-section');
-    sections.forEach(section => {
-        section.style.display = 'none';
+/* ==========================================================================
+   Tabs (one section visible at a time, driven by the URL hash)
+   ========================================================================== */
+const DEFAULT_TAB = 'about';
+const panels = document.querySelectorAll('.panel');
+const navLinks = document.querySelectorAll('.site-nav a[data-tab]');
+const nav = document.getElementById('site-nav');
+const navToggle = document.querySelector('.nav-toggle');
+
+// Panels are keyed by data-panel (not id) so the browser never jumps to them on load.
+const getPanel = id => document.querySelector(`.panel[data-panel="${CSS.escape(id)}"]`);
+
+const PANEL_OUT_MS = 120; // keep in sync with .panel.is-leaving in styles.css
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let switchTimer = null;
+
+function showSection(id) {
+    const target = getPanel(id);
+    if (!target) return;
+
+    const current = document.querySelector('.panel.is-active');
+    const leaving = document.querySelector('.panel.is-leaving');
+
+    if (current !== target) {
+        clearTimeout(switchTimer);
+
+        // Swap panels once the old one has faded out (page is reset to the top while nothing is visible)
+        const reveal = () => {
+            panels.forEach(p => p.classList.remove('is-active', 'is-leaving'));
+            target.classList.add('is-active');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        };
+
+        if (prefersReducedMotion.matches || (!current && !leaving)) {
+            reveal();
+        } else {
+            if (current) current.classList.replace('is-active', 'is-leaving');
+            switchTimer = setTimeout(reveal, PANEL_OUT_MS);
+        }
+    }
+
+    navLinks.forEach(link => {
+        if (link.dataset.tab === id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
     });
 
-    // Show the selected section
-    const selectedSection = document.getElementById(sectionId);
-    if (selectedSection) {
-        selectedSection.style.display = 'block';
-    }
-
-    // Hide the sidebar and overlay
-    const sidebar = document.querySelector('.sidebar');
-    const overlay = document.querySelector('.overlay');
-    sidebar.classList.remove('active');
-    overlay.classList.remove('active');
+    if (id === 'research') loadProjects();
+    closeNav();
 }
 
-function toggleSidebar() {
-    // Check if the screen width is 768px or less
-    if (window.matchMedia('(max-width: 768px)').matches) {
-        const sidebar = document.querySelector('.sidebar');
-        const overlay = document.querySelector('.overlay');
-        sidebar.classList.toggle('active');
-        overlay.classList.toggle('active');
-    }
-}
-function toggleSidebar() {
-    const sidebar = document.querySelector('.sidebar');
-    const overlay = document.querySelector('.overlay');
-    const content = document.querySelector('.content');
-
-    sidebar.classList.toggle('active');
-    overlay.classList.toggle('active');
-
-    // Toggle the slide-up effect for content when sidebar is hidden
-    if (!sidebar.classList.contains('active')) {
-        content.classList.remove('slide-up');
-       
-    } else {
-        content.classList.add('slide-up');
-    }
+function routeFromHash() {
+    const id = location.hash.slice(1);
+    showSection(id && getPanel(id) ? id : DEFAULT_TAB);
 }
 
-
-async function loadProjects() {
-    try {
-        // Fetch the JSON file containing project metadata
-        const response = await fetch('projects.json');
-        const projects = await response.json();
-        console.log(projects)
-        // Get the container element
-        const container = document.getElementById('grid-container');
-        container.innerHTML = ''; // Clear any existing content
-
-        // Generate HTML for each project
-        projects.forEach(project => {
-            const projectDiv = document.createElement('div');
-            projectDiv.className = 'grid-item';
-            projectDiv.innerHTML = `
-                <a href="${project.site}" target="_blank">
-                    <img src="${project.img}" alt="${project.name}">
-                    <div class="content">
-                        <h3>${project.name}</h3>
-                        <p>${project.description}</p>
-                    </div>
-                </a>
-            `;
-            container.appendChild(projectDiv);
-        });
-    } catch (error) {
-        console.error('Error loading projects:', error);
-    }
-}
-
-// Night/Day mode toggle with browser preference and sliding button
-const modeToggle = document.getElementById('mode-toggle');
-const body = document.body;
-let isDay;
-
-function setMode(dayMode) {
-    if (dayMode) {
-        body.style.backgroundColor = '#fff';
-        body.style.backgroundImage = 'none';
-        modeToggle.classList.add('day');
-        slider.innerHTML = '☀️';
-        isDay = true;
-    } else {
-        body.style.backgroundColor = '#585858';
-        body.style.backgroundImage = 'linear-gradient(139deg, rgba(36, 40, 50, 1) 0%, rgba(36, 40, 50, 1) 0%, rgb(39, 29, 43) 100%)';
-        modeToggle.classList.remove('day');
-        slider.innerHTML = '🌙';
-        isDay = false;
-    }
-}
-
-// Add slider and icon structure to the button
-if (modeToggle && !modeToggle.querySelector('.slider')) {
-    modeToggle.innerHTML = '<span class="icon"></span><span class="slider">🌙</span>';
-}
-const slider = modeToggle.querySelector('.slider');
-
-// Detect browser preference on load
-window.addEventListener('DOMContentLoaded', () => {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setMode(!prefersDark);
+document.querySelectorAll('a[data-tab]').forEach(link => {
+    link.addEventListener('click', e => {
+        e.preventDefault();
+        const id = link.dataset.tab;
+        if (location.hash.slice(1) !== id) history.pushState(null, '', '#' + id);
+        showSection(id);
+    });
 });
 
-if (modeToggle) {
-    modeToggle.addEventListener('click', () => {
-        setMode(!isDay);
-    });
+window.addEventListener('popstate', routeFromHash);
+window.addEventListener('hashchange', routeFromHash);
+// Initial route runs at the bottom of this file, once everything it uses is defined.
+
+/* ==========================================================================
+   Mobile navigation
+   ========================================================================== */
+function closeNav() {
+    nav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
 }
 
-// Email obfuscation to prevent bot spam
+navToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeNav();
+});
+
+document.addEventListener('click', e => {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !navToggle.contains(e.target)) {
+        closeNav();
+    }
+});
+
+/* ==========================================================================
+   Research projects (loaded once from projects.json)
+   ========================================================================== */
+let projectsLoaded = false;
+
+async function loadProjects() {
+    if (projectsLoaded) return;
+    projectsLoaded = true;
+
+    const container = document.getElementById('grid-container');
+    try {
+        const response = await fetch('projects.json');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const projects = await response.json();
+
+        container.replaceChildren();
+        projects.forEach(project => container.appendChild(buildProjectCard(project)));
+    } catch (error) {
+        projectsLoaded = false; // allow a retry next time the tab is opened
+        console.error('Error loading projects:', error);
+        const msg = document.createElement('p');
+        msg.className = 'project-status';
+        msg.textContent = 'Projects could not be loaded right now.';
+        container.replaceChildren(msg);
+    }
+}
+
+function buildProjectCard(project) {
+    const hasSite = Boolean(project.site);
+    const card = document.createElement(hasSite ? 'a' : 'article');
+    card.className = 'project';
+    if (hasSite) {
+        card.href = project.site;
+        card.target = '_blank';
+        card.rel = 'noopener';
+    }
+
+    const media = document.createElement('div');
+    media.className = 'project-media';
+    const img = document.createElement('img');
+    img.src = project.img;
+    img.alt = project.name;
+    img.loading = 'lazy';
+    media.appendChild(img);
+
+    const body = document.createElement('div');
+    body.className = 'project-body';
+    const title = document.createElement('h3');
+    title.textContent = project.name;
+    const desc = document.createElement('p');
+    desc.textContent = project.description;
+    body.append(title, desc);
+
+    if (hasSite) {
+        const link = document.createElement('span');
+        link.className = 'project-link';
+        link.textContent = 'Visit site';
+        body.appendChild(link);
+    } else {
+        const tag = document.createElement('span');
+        tag.className = 'project-tag';
+        tag.textContent = 'Page coming soon';
+        body.appendChild(tag);
+    }
+
+    card.append(media, body);
+    return card;
+}
+
+/* ==========================================================================
+   Email obfuscation (prevents simple scraping)
+   ========================================================================== */
 function revealEmail(event, location) {
     event.preventDefault();
-    
-    // Obfuscated email parts (stored separately to avoid bot scraping)
+
     const user = 'christian.narcia01';
     const domain = 'utrgv';
     const tld = 'edu';
     const email = user + '@' + domain + '.' + tld;
-    
+
     if (location === 'header') {
         const link = document.getElementById('email-link-header');
         link.href = 'mailto:' + email;
-        link.textContent = '📧 ' + email;
-        link.onclick = null; // Remove the onclick after revealing
+        link.querySelector('span').textContent = email;
+        link.onclick = null;
     } else if (location === 'contact') {
         const display = document.getElementById('email-display');
         display.textContent = email;
-        display.style.cursor = 'text';
-        display.onclick = null; // Remove the onclick after revealing
-        
-        // Make it selectable/copyable
+        display.onclick = null;
         display.classList.remove('email-protected');
         display.classList.add('email-revealed');
     }
 }
+
+/* ==========================================================================
+   Background: faint drifting node network
+   ========================================================================== */
+(function networkBackground() {
+    const canvas = document.getElementById('bg-network');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const LINK_DIST = 140;
+    const POINTER_DIST = 170;
+    const SPEED = 9; // px per second
+
+    let width = 0, height = 0, dpr = 1;
+    let nodes = [];
+    let rafId = null;
+    let lastTime = 0;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    function makeNodes() {
+        const count = Math.min(150, Math.round((width * height) / 14000));
+        nodes = Array.from({ length: count }, () => {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = SPEED * (0.4 + Math.random() * 0.8);
+            return {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                r: 0.8 + Math.random() * 1.1,
+                red: Math.random() < 0.22
+            };
+        });
+    }
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        makeNodes();
+        draw();
+    }
+
+    function step(dt) {
+        for (const n of nodes) {
+            n.x += n.vx * dt;
+            n.y += n.vy * dt;
+            if (n.x < -20) n.x = width + 20;
+            else if (n.x > width + 20) n.x = -20;
+            if (n.y < -20) n.y = height + 20;
+            else if (n.y > height + 20) n.y = -20;
+        }
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // links between nearby nodes
+        ctx.lineWidth = 0.6;
+        for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < nodes.length; j++) {
+                const b = nodes[j];
+                const dx = a.x - b.x, dy = a.y - b.y;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < LINK_DIST * LINK_DIST) {
+                    const alpha = 0.12 * (1 - Math.sqrt(d2) / LINK_DIST);
+                    ctx.strokeStyle = `rgba(235, 200, 200, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
+                }
+            }
+
+            // faint links to the pointer
+            if (pointer.active) {
+                const dx = a.x - pointer.x, dy = a.y - pointer.y;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < POINTER_DIST * POINTER_DIST) {
+                    const alpha = 0.16 * (1 - Math.sqrt(d2) / POINTER_DIST);
+                    ctx.strokeStyle = `rgba(217, 71, 75, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(pointer.x, pointer.y);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // nodes
+        for (const n of nodes) {
+            ctx.fillStyle = n.red ? 'rgba(217, 71, 75, 0.55)' : 'rgba(255, 255, 255, 0.22)';
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    function frame(time) {
+        const dt = Math.min((time - lastTime) / 1000, 0.05);
+        lastTime = time;
+        step(dt);
+        draw();
+        rafId = requestAnimationFrame(frame);
+    }
+
+    function start() {
+        if (rafId !== null || reduceMotion.matches || document.hidden) return;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(frame);
+    }
+
+    function stop() {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        rafId = null;
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+    });
+
+    reduceMotion.addEventListener?.('change', () => {
+        if (reduceMotion.matches) { stop(); draw(); }
+        else start();
+    });
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('pointermove', e => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+        }, { passive: true });
+        document.addEventListener('mouseout', e => {
+            if (!e.relatedTarget) pointer.active = false; // pointer left the window
+        });
+        window.addEventListener('blur', () => { pointer.active = false; });
+    }
+
+    resize();
+    start();
+})();
+
+/* ==========================================================================
+   Init
+   ========================================================================== */
+routeFromHash();
